@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"/><title>Menuz - Documentação</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Open Sans', Arial, sans-serif; color: #3b2219; font-size: 10.5pt; line-height: 1.5; }
+h1 { font-size: 26pt; color: #532718; margin: 0 0 6pt; border-bottom: 4px solid #F77F00; padding-bottom: 6pt; }
+h2 { font-size: 16pt; color: #532718; margin: 20pt 0 6pt; border-bottom: 1px solid #E6D9CC; padding-bottom: 3pt; }
+h3 { font-size: 12.5pt; color: #C25F00; margin: 16pt 0 4pt; page-break-after: avoid; }
+p { margin: 4pt 0 8pt; }
+a { color: #C25F00; text-decoration: none; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #F8F5EE; padding: 0 3px; border-radius: 3px; }
+hr { border: 0; border-top: 1px solid #E6D9CC; margin: 14pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.5pt; page-break-inside: auto; }
+th { background: #F77F00; color: #fff; text-align: left; padding: 5px 8px; }
+td { border-bottom: 1px solid #EFE7DC; padding: 4px 8px; vertical-align: top; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #FBF7F1; }
+figure { margin: 8pt 0 6pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; border: 1px solid #D6C3B2; border-radius: 6px; }
+figcaption { font-size: 8.5pt; color: #8A6F63; margin-top: 3pt; }
+ul, ol { margin: 4pt 0 8pt 18pt; padding: 0; }
+.page-break { page-break-before: always; }
+</style></head><body><h1>Menuz: Cardápio Digital</h1>
+<p><strong>Trabalho Final: Desenvolvimento Mobile</strong><br/>URI Erechim, turma 2024T2. Professor: Daniel Menin Tortelli.<br/>Integrantes: Rafael Kammler<br/>Repositório do trabalho: <a href="https://github.com/RafaelKammler/TrabalhoFinalDesenvolvimentoMobile-RafaelKammler">https://github.com/RafaelKammler/TrabalhoFinalDesenvolvimentoMobile-RafaelKammler</a><br/>Projeto original (Projeto Integrador): <a href="https://github.com/HenriqueVieira03/Menuz">https://github.com/HenriqueVieira03/Menuz</a></p>
+<hr/>
+<h2>1. Descrição do sistema</h2>
+<p>O <strong>Menuz</strong> é um cardápio digital para restaurantes, desenvolvido em <strong>.NET MAUI</strong>. O mesmo aplicativo atende três tipos de usuário:</p>
+<ul><li><strong>Cliente (tablet da mesa):</strong> navega pelo cardápio, pesquisa produtos, personaliza o pedido, envia para a cozinha, acompanha o preparo e fecha a conta da mesa.</li><li><strong>Cozinha (KDS):</strong> recebe os pedidos em tempo real e avança o status: recebido → em preparo → pronto → entregue.</li><li><strong>Gerência:</strong> acompanha indicadores, pedidos e mesas abertas. Mantém o cardápio (CRUD de produtos e categorias), os usuários da equipe e a aparência do app.</li></ul>
+<p>Os dados ficam em um banco <strong>PostgreSQL</strong>, acessado por uma <strong>API REST em ASP.NET Core</strong> (projeto <code>Menuz.Api</code>). Assim, todos os aparelhos do restaurante enxergam o mesmo cardápio e os mesmos pedidos.</p>
+<h2>2. Origem do projeto</h2>
+<p>Este trabalho foi construído <strong>a partir do meu Projeto Integrador, o Menuz</strong>, cujo repositório original é:<br/><strong>https://github.com/HenriqueVieira03/Menuz</strong></p>
+<p>O Projeto Integrador já tinha o cardápio, o fluxo de pedidos, a tela da cozinha e o painel da gerência. Para o trabalho final de Desenvolvimento Mobile, foram feitas as adaptações abaixo, que cobrem os requisitos da disciplina:</p>
+<table><thead><tr><th>Adaptação</th><th>Motivo (requisito)</th></tr></thead><tbody><tr><td>Tela inicial (<code>HomePage</code>) com menu lateral (<code>MainFlyoutPage</code>)</td><td>Tela inicial com navegação clara; <strong>Flyout Pages</strong></td></tr><tr><td>Tela inicial dentro de uma <code>NavigationPage</code></td><td><strong>Navigation Pages</strong></td></tr><tr><td>Tela "Sobre o app" como <code>TabbedPage</code> com 3 abas</td><td><strong>Tabbed Pages</strong></td></tr><tr><td>"Pedido enviado" e "Pagamento confirmado" abertos com <code>PushModalAsync</code></td><td><strong>ContentPage Modal Navigation</strong></td></tr><tr><td>Menu lateral com <code>ListView</code></td><td><strong>ListView</strong></td></tr><tr><td>Perfil do usuário com <code>RadioButton</code></td><td><strong>RadioButton / RadioGroup</strong></td></tr><tr><td>Mensagens com <code>Toast</code> (CommunityToolkit.Maui)</td><td><strong>Toast / Snackbar</strong></td></tr><tr><td><code>SearchBar</code> no cardápio, em produtos e em usuários</td><td><strong>Filtros de pesquisa em tempo real</strong></td></tr><tr><td>Ícones redesenhados sem recorte no Windows</td><td>Usabilidade</td></tr></tbody></table>
+<h2>3. Arquitetura</h2>
+<h3>3.1 MVVM</h3>
+<p>O app segue o padrão <strong>MVVM (Model–View–ViewModel)</strong>, com o pacote <strong>CommunityToolkit.Mvvm</strong>:</p>
+<ul><li><strong>Models</strong> (<code>ProjetoIntegradorMenuz/Models</code>): dados que vêm da API (produto, categoria, pedido, conta, usuário).</li><li><strong>Views</strong> (<code>ProjetoIntegradorMenuz/Views</code>): telas em XAML, ligadas ao ViewModel por <em>data binding</em>.</li><li><strong>ViewModels</strong> (<code>ProjetoIntegradorMenuz/ViewModels</code>): estado da tela (<code>[ObservableProperty]</code>), ações (<code>[RelayCommand]</code>), validação dos formulários e filtros.</li><li><strong>Services</strong> (<code>ProjetoIntegradorMenuz/Services</code>): acesso a dados (API), sessão da equipe, carrinho, navegação e mensagens.</li></ul>
+<p>As Views, os ViewModels e os Services são registrados por <strong>injeção de dependência</strong> em <code>MauiProgram.cs</code>.</p>
+<h3>3.2 Acesso a dados (DAO)</h3>
+<p>O acesso a dados fica em duas camadas, que juntas fazem o papel do <strong>DAO</strong>:</p>
+<ol><li><strong>API (<code>Menuz.Api</code>):</strong> o <code>MenuzDbContext</code> (Entity Framework Core) faz a persistência no PostgreSQL. Os <em>controllers</em> expõem as operações de CRUD (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>).</li><li><strong>App:</strong> as classes <code>MenuApiService</code> e <code>AdminApiService</code> concentram todas as chamadas de dados. Os ViewModels não acessam o banco nem montam requisições HTTP: chamam métodos como <code>GetProductsAsync</code>, <code>CreateProductAsync</code>, <code>UpdateProductAsync</code> e <code>DeleteProductAsync</code>.</li></ol>
+<h3>3.3 Por que PostgreSQL e não SQLite</h3>
+<p>O enunciado pede <strong>"SQLite ou similar"</strong>. Foi usado o <strong>PostgreSQL</strong>, que também é um banco relacional, pelo cenário do sistema:</p>
+<ul><li>vários aparelhos (tablets das mesas, cozinha e gerência) precisam ver e alterar <strong>os mesmos dados ao mesmo tempo</strong>;</li><li>um SQLite local deixaria cada aparelho com uma cópia isolada.</li></ul>
+<p>O banco roda em Docker e é criado automaticamente pelas <em>migrations</em> do Entity Framework.</p>
+<h2>4. Banco de dados</h2>
+<p>O banco tem <strong>10 tabelas</strong>, com campos de texto, numéricos, booleanos e de data/hora:</p>
+<table><thead><tr><th>Tabela</th><th>Conteúdo</th><th>Exemplos de tipos</th></tr></thead><tbody><tr><td><code>Categories</code></td><td>Categorias do cardápio</td><td>texto, número</td></tr><tr><td><code>Products</code></td><td>Produtos (nome, descrição, preço, foto, disponível)</td><td>texto, decimal, <strong>booleano</strong></td></tr><tr><td><code>ProductSizes</code></td><td>Tamanhos do produto e acréscimo de preço</td><td>texto, decimal</td></tr><tr><td><code>ProductAddons</code></td><td>Adicionais pagos</td><td>texto, decimal</td></tr><tr><td><code>ProductIngredients</code></td><td>Ingredientes (removível ou não)</td><td>texto, <strong>booleano</strong></td></tr><tr><td><code>Orders</code></td><td>Pedidos (mesa, status, total, horários)</td><td>número, decimal, data/hora</td></tr><tr><td><code>OrderItems</code></td><td>Itens do pedido, com o nome e o preço da época</td><td>texto, número, decimal, lista</td></tr><tr><td><code>Bills</code></td><td>Conta da mesa (aberta/paga)</td><td>número, texto, decimal, data/hora</td></tr><tr><td><code>Users</code></td><td>Equipe (login, perfil, ativo)</td><td>texto, <strong>booleano</strong>, data/hora</td></tr><tr><td><code>Settings</code></td><td>Aparência do app (nome, cor, tema)</td><td>texto</td></tr></tbody></table>
+<h3>Diagrama Entidade-Relacionamento</h3>
+<figure><img src="diagrama-er.png" alt="Diagrama ER"/><figcaption>Diagrama ER</figcaption></figure>
+<p>Relacionamentos:</p>
+<ul><li>uma <strong>categoria</strong> tem vários <strong>produtos</strong> (1:N);</li><li>um <strong>produto</strong> tem vários <strong>tamanhos</strong>, <strong>adicionais</strong> e <strong>ingredientes</strong> (1:N, com exclusão em cascata);</li><li>uma <strong>conta</strong> agrupa vários <strong>pedidos</strong> da mesa (0..1:N);</li><li>um <strong>pedido</strong> tem vários <strong>itens</strong> (1:N).</li></ul>
+<p><code>OrderItems.ProductId</code> é só uma referência lógica, sem chave estrangeira. O item guarda o nome, as escolhas e o preço do momento da compra, para o histórico continuar correto mesmo se o produto for alterado ou excluído depois.</p>
+<h2>5. Requisitos atendidos</h2>
+<table><thead><tr><th>Requisito do trabalho</th><th>Onde aparece no app</th></tr></thead><tbody><tr><td><strong>Label (TextView)</strong></td><td>Todas as telas</td></tr><tr><td><strong>Entry (EditText)</strong></td><td>Login, edição de produto, edição de usuário, aparência</td></tr><tr><td><strong>Button</strong></td><td>Todas as telas (botões nativos e o componente <code>MzButton</code>)</td></tr><tr><td><strong>CheckBox</strong></td><td>Opção "Removível" dos ingredientes, na edição de produto</td></tr><tr><td><strong>RadioButton / RadioGroup</strong></td><td>Perfil Cozinha/Gerência na edição de usuário</td></tr><tr><td><strong>Image (ImageView)</strong></td><td>Fotos no cardápio, no detalhe do produto e na edição de produto</td></tr><tr><td><strong>ListView / CollectionView</strong></td><td>Menu lateral (<code>ListView</code>); cardápio, carrinho e listas da gerência (<code>CollectionView</code>)</td></tr><tr><td><strong>Toast</strong></td><td>Item adicionado, produto/usuário salvo, exclusões, categoria criada etc.</td></tr><tr><td><strong>Grid</strong></td><td>Base do layout de todas as telas</td></tr><tr><td><strong>FlyoutPage</strong></td><td><code>MainFlyoutPage</code> (menu lateral da tela inicial)</td></tr><tr><td><strong>NavigationPage</strong></td><td>Tela inicial → Sobre o app</td></tr><tr><td><strong>TabbedPage</strong></td><td>Sobre o app (3 abas)</td></tr><tr><td><strong>Modal</strong></td><td>Pedido enviado e Pagamento confirmado</td></tr><tr><td><strong>Outros componentes vistos em aula</strong></td><td><code>SearchBar</code>, <code>Switch</code>, <code>Picker</code>, <code>ActivityIndicator</code>, <code>ScrollView</code>, <code>Border</code>, <code>Editor</code> (descrição)</td></tr><tr><td><strong>CRUD</strong></td><td>Produtos e categorias (criar, listar, editar e excluir); usuários (criar, listar e editar)</td></tr><tr><td><strong>3+ tabelas com texto, número e booleano</strong></td><td>10 tabelas no PostgreSQL</td></tr><tr><td><strong>DAO ou equivalente</strong></td><td><code>MenuzDbContext</code> na API; <code>AdminApiService</code> e <code>MenuApiService</code> no app</td></tr><tr><td><strong>Tela inicial com navegação clara</strong></td><td><code>HomePage</code> com o menu lateral</td></tr><tr><td><strong>Formulários com validação</strong></td><td>Produto e usuário (mensagem de erro sem sair da tela)</td></tr><tr><td><strong>Listas com filtro em tempo real</strong></td><td><code>SearchBar</code> no cardápio, em produtos e em usuários</td></tr><tr><td><strong>Tela de edição</strong></td><td><code>ProductEditPage</code> e <code>UserEditPage</code></td></tr><tr><td><strong>Confirmação de exclusão</strong></td><td>Produto, categoria e cancelamento de pedido</td></tr><tr><td><strong>MVVM</strong></td><td>Pastas <code>Models</code>, <code>Views</code> e <code>ViewModels</code> (CommunityToolkit.Mvvm)</td></tr></tbody></table>
+<h2 class="page-break">6. Telas do sistema</h2>
+<p>Os prints foram tirados do app rodando no Windows, em uma janela de 1280×800 (tablet na horizontal). No celular, o mesmo layout se adapta: as categorias viram abas no topo e o painel do pedido vira uma barra inferior.</p>
+<h3>6.1 Tela inicial</h3>
+<figure><img src="prints/01-inicio.png" alt="Tela inicial"/><figcaption>Tela inicial</figcaption></figure>
+<p>Primeira tela do app, dentro de uma <strong>NavigationPage</strong>, que é o <em>Detail</em> da <strong>FlyoutPage</strong>:</p>
+<ul><li>o botão principal leva direto ao cardápio;</li><li>os cartões levam às áreas do app: Cardápio, Área da equipe e Sobre o app;</li><li>o ícone ☰ no canto superior abre o menu lateral.</li></ul>
+<h3>6.2 Menu lateral (FlyoutPage)</h3>
+<figure><img src="prints/02-menu-lateral.png" alt="Menu lateral"/><figcaption>Menu lateral</figcaption></figure>
+<p><em>Flyout</em> da <code>MainFlyoutPage</code>. Os itens são exibidos em um <strong>ListView</strong> e o cabeçalho mostra o nome do estabelecimento e a mesa configurada no tablet.</p>
+<h3>6.3 Sobre o app (TabbedPage)</h3>
+<figure><img src="prints/03-sobre-o-app.png" alt="Sobre o app - aba O app"/><figcaption>Sobre o app - aba O app</figcaption></figure>
+<p>A tela "Sobre o app" é uma <strong>TabbedPage</strong> com três abas, aberta por cima da tela inicial com <code>PushAsync</code>. Na barra superior aparece a seta de voltar da NavigationPage. A primeira aba resume o sistema e as funcionalidades.</p>
+<figure><img src="prints/04-sobre-como-usar.png" alt="Sobre o app - aba Como usar"/><figcaption>Sobre o app - aba Como usar</figcaption></figure>
+<p>A aba <strong>Como usar</strong> traz o passo a passo do cliente e da equipe.</p>
+<figure><img src="prints/05-sobre-tecnologias.png" alt="Sobre o app - aba Tecnologias"/><figcaption>Sobre o app - aba Tecnologias</figcaption></figure>
+<p>A aba <strong>Tecnologias</strong> mostra as tecnologias e a arquitetura do app.</p>
+<h3>6.4 Cardápio</h3>
+<figure><img src="prints/06-cardapio.png" alt="Cardápio"/><figcaption>Cardápio</figcaption></figure>
+<p>Tela principal do cliente:</p>
+<ul><li><strong>à esquerda:</strong> as categorias, com a quantidade de itens de cada uma;</li><li><strong>no centro:</strong> os produtos (<strong>CollectionView</strong> em grade, com <strong>Image</strong>, nome, descrição e preço);</li><li><strong>à direita:</strong> o pedido em montagem.</li></ul>
+<p>O botão <strong>+</strong> adiciona o produto e mostra um <strong>Toast</strong>. A seta no canto superior esquerdo volta para a tela inicial.</p>
+<h3>6.5 Busca em tempo real no cardápio</h3>
+<figure><img src="prints/07-cardapio-busca.png" alt="Busca no cardápio"/><figcaption>Busca no cardápio</figcaption></figure>
+<p>A <strong>SearchBar</strong> filtra os produtos a cada letra digitada, por nome ou descrição, sem diferenciar maiúsculas nem acentos. O contador "3 itens" acompanha o resultado.</p>
+<h3>6.6 Personalização do produto</h3>
+<figure><img src="prints/08-personalizar-produto.png" alt="Personalizar produto"/><figcaption>Personalizar produto</figcaption></figure>
+<p>Ao tocar em um produto, abre o detalhe para personalizar:</p>
+<ul><li>tamanho (escolha única e obrigatória);</li><li>adicionais (opcionais, com custo);</li><li>ingredientes que podem ser retirados;</li><li>quantidade.</li></ul>
+<p>O preço do botão "Adicionar ao pedido" é recalculado a cada escolha.</p>
+<h3>6.7 Revisar pedido (carrinho)</h3>
+<figure><img src="prints/09-carrinho.png" alt="Carrinho"/><figcaption>Carrinho</figcaption></figure>
+<p>Lista os itens com as escolhas, a quantidade (± e Remover) e o resumo com o total. O botão <strong>Enviar para a cozinha</strong> grava o pedido pela API e avisa a cozinha em tempo real.</p>
+<h3>6.8 Pedido enviado (página modal)</h3>
+<figure><img src="prints/10-pedido-enviado-modal.png" alt="Pedido enviado"/><figcaption>Pedido enviado</figcaption></figure>
+<p>Confirmação aberta como <strong>página modal</strong> (<code>PushModalAsync</code>). O cliente escolhe entre acompanhar o pedido ou voltar ao cardápio. O botão voltar do Android também fecha o modal.</p>
+<h3>6.9 Meus pedidos</h3>
+<figure><img src="prints/11-meus-pedidos.png" alt="Meus pedidos"/><figcaption>Meus pedidos</figcaption></figure>
+<p>Mostra os pedidos da conta da mesa e o status de cada um (Recebido, Em preparo, Pronto, Entregue), além do total acumulado da conta. O botão <strong>Fechar conta</strong> fica no rodapé.</p>
+<h3>6.10 Fechar conta</h3>
+<figure><img src="prints/12-fechar-conta.png" alt="Fechar conta"/><figcaption>Fechar conta</figcaption></figure>
+<p>Resumo da conta da mesa. Enquanto ainda há pedido em preparo, o pagamento fica bloqueado e o aviso explica o motivo. Essa regra também é validada na API.</p>
+<h3>6.11 Pagamento confirmado (página modal)</h3>
+<figure><img src="prints/15-pagamento-confirmado-modal.png" alt="Pagamento confirmado"/><figcaption>Pagamento confirmado</figcaption></figure>
+<p>Comprovante do pagamento simulado, também em <strong>página modal</strong>. Ao concluir, o app volta ao cardápio, e o próximo pedido da mesa abre uma conta nova.</p>
+<h3>6.12 Acesso da equipe (login)</h3>
+<figure><img src="prints/13-login-equipe.png" alt="Login da equipe"/><figcaption>Login da equipe</figcaption></figure>
+<p>Login da cozinha e da gerência, com campos <strong>Entry</strong> para usuário e senha. O botão "Entrar" só habilita com os dois campos preenchidos. A autenticação usa JWT, e cada perfil é levado para a sua tela.</p>
+<h3>6.13 Cozinha (KDS)</h3>
+<figure><img src="prints/14-cozinha.png" alt="Cozinha"/><figcaption>Cozinha</figcaption></figure>
+<p>Painel da cozinha:</p>
+<ul><li>os pedidos chegam <strong>em tempo real</strong> (SignalR, indicador "Ao vivo");</li><li>o botão do cartão avança o status: Iniciar preparo → Marcar como pronto → Entregue;</li><li>pedidos entregues saem do painel.</li></ul>
+<h3>6.14 Gerência: visão geral</h3>
+<figure><img src="prints/16-gerencia-visao-geral.png" alt="Visão geral"/><figcaption>Visão geral</figcaption></figure>
+<p>Indicadores do dia: faturamento, pedidos, ticket médio, contas fechadas, tempo até ficar pronto e até a entrega, e os produtos mais vendidos. O menu à esquerda dá acesso às demais áreas da gerência.</p>
+<h3>6.15 Gerência: pedidos</h3>
+<figure><img src="prints/17-gerencia-pedidos.png" alt="Pedidos"/><figcaption>Pedidos</figcaption></figure>
+<p>Lista dos pedidos do dia, com mesa, itens, total e status. Também permite cancelar um pedido, com confirmação antes.</p>
+<h3>6.16 Gerência: mesas</h3>
+<figure><img src="prints/18-gerencia-mesas.png" alt="Mesas"/><figcaption>Mesas</figcaption></figure>
+<p>Contas abertas por mesa, atualizadas automaticamente. A gerência pode encerrar uma conta, com confirmação antes. No print, nenhuma mesa estava com conta aberta.</p>
+<h3>6.17 Gerência: cardápio (CRUD de produtos e categorias)</h3>
+<figure><img src="prints/19-gerencia-cardapio.png" alt="Cardápio da gerência"/><figcaption>Cardápio da gerência</figcaption></figure>
+<p>Listagem (<strong>Read</strong>) dos produtos, com categoria, preço e situação:</p>
+<ul><li>filtro por categoria nos chips do topo;</li><li>botões <strong>Nova categoria</strong> e <strong>Novo produto</strong> (<strong>Create</strong>);</li><li>lápis para editar (<strong>Update</strong>);</li><li>toque no selo de situação para disponibilizar ou indisponibilizar o produto.</li></ul>
+<figure><img src="prints/20-gerencia-cardapio-busca.png" alt="Busca de produtos"/><figcaption>Busca de produtos</figcaption></figure>
+<p>A <strong>SearchBar</strong> filtra em tempo real por nome do produto ou categoria e combina com o filtro de categoria.</p>
+<figure><img src="prints/28-nova-categoria.png" alt="Nova categoria"/><figcaption>Nova categoria</figcaption></figure>
+<p>Cadastro de categoria em uma caixa de diálogo. A categoria selecionada também pode ser renomeada ou excluída. A exclusão pede confirmação e só é permitida para categorias sem produtos.</p>
+<h3>6.18 Edição de produto</h3>
+<figure><img src="prints/21-editar-produto.png" alt="Editar produto"/><figcaption>Editar produto</figcaption></figure>
+<p>Tela de edição (<strong>Update</strong>) com os campos:</p>
+<ul><li>nome e descrição (<strong>Entry</strong>/<strong>Editor</strong>);</li><li>preço;</li><li>categoria (<strong>Picker</strong>);</li><li>disponibilidade (<strong>Switch</strong>);</li><li>foto (envio de arquivo ou link, com pré-visualização em <strong>Image</strong>).</li></ul>
+<figure><img src="prints/22-editar-produto-variacoes.png" alt="Variações do produto"/><figcaption>Variações do produto</figcaption></figure>
+<p>Mais abaixo ficam as variações: tamanhos com acréscimo, adicionais com preço e ingredientes. O <strong>CheckBox</strong> "Removível" indica se o cliente pode pedir o produto sem aquele ingrediente.</p>
+<figure><img src="prints/23-confirmacao-exclusao.png" alt="Confirmação de exclusão"/><figcaption>Confirmação de exclusão</figcaption></figure>
+<p><strong>Delete</strong> com <strong>confirmação de exclusão</strong>: o diálogo explica as consequências e só exclui se o usuário confirmar.</p>
+<figure><img src="prints/24-novo-produto-validacao.png" alt="Validação do formulário"/><figcaption>Validação do formulário</figcaption></figure>
+<p>Cadastro de produto (<strong>Create</strong>) com <strong>validação</strong>. Ao tentar salvar sem nome, sem categoria ou com preço inválido, a mensagem de erro aparece no rodapé e nada é gravado.</p>
+<h3>6.19 Gerência: usuários</h3>
+<figure><img src="prints/25-gerencia-usuarios.png" alt="Usuários"/><figcaption>Usuários</figcaption></figure>
+<p>Lista da equipe com nome, login, perfil e situação. A <strong>SearchBar</strong> filtra em tempo real por nome, login ou perfil. O botão <strong>Novo usuário</strong> abre o cadastro.</p>
+<figure><img src="prints/26-editar-usuario.png" alt="Editar usuário"/><figcaption>Editar usuário</figcaption></figure>
+<p>Cadastro e edição de usuário:</p>
+<ul><li>o perfil é escolhido com <strong>RadioButton</strong> (Cozinha ou Gerência, escolha exclusiva);</li><li>o acesso é ativado ou desativado com <strong>Switch</strong>.</li></ul>
+<p>Validações:</p>
+<ul><li>login de 3 a 40 caracteres (letras minúsculas, números, ponto, hífen e sublinhado);</li><li>nome obrigatório;</li><li>senha de no mínimo 6 caracteres, com confirmação.</li></ul>
+<h3>6.20 Gerência: aparência</h3>
+<figure><img src="prints/27-gerencia-aparencia.png" alt="Aparência"/><figcaption>Aparência</figcaption></figure>
+<p>Personalização do app em todos os aparelhos: nome do estabelecimento, cor de destaque e tema (claro ou escuro), com pré-visualização ao vivo antes de salvar.</p>
+<h2>7. Instruções de execução</h2>
+<ol><li><strong>Banco:</strong> <code>docker compose up -d</code> na pasta do projeto (PostgreSQL 16 na porta 5432).</li><li><strong>API:</strong> <code>cd Menuz.Api</code> e <code>dotnet run</code>. A API sobe em <code>http://localhost:5080</code>, aplica as <em>migrations</em> e cria os dados de exemplo.</li><li><strong>App:</strong> abra <code>ProjetoIntegradorMenuz.slnx</code> no Visual Studio e execute no <strong>Windows</strong> ou no <strong>emulador Android</strong>. No emulador, a API é acessada em <code>http://10.0.2.2:5080</code>.</li><li><strong>Usuários de demonstração:</strong> gerência <code>gerente</code> / <code>gerente123</code> e cozinha <code>cozinha</code> / <code>cozinha123</code>.</li></ol>
+<p>Mais detalhes no <code>README.md</code> do repositório.</p>
+<h2>8. Considerações</h2>
+<ul><li><strong>Componentes próprios:</strong> além dos componentes nativos, o projeto tem componentes visuais próprios (<code>MzButton</code>, <code>MzIcon</code>, <code>StatusBadge</code>, <code>AlertBanner</code>), para manter o mesmo visual em Android e Windows. Os ícones são vetoriais, desenhados a partir de coordenadas SVG.</li><li><strong>ListView:</strong> a partir do .NET MAUI 10, o <code>ListView</code> é marcado como obsoleto, e a Microsoft recomenda o <code>CollectionView</code>. Ele foi mantido no menu lateral porque é pedido no enunciado. Nas demais listas foi usado o <code>CollectionView</code>.</li><li><strong>Toast no Windows:</strong> no Android o Toast é a mensagem nativa. No Windows, o CommunityToolkit usa as notificações do sistema, que podem não aparecer em apps não empacotados. A ação é concluída da mesma forma.</li><li><strong>Tempo real:</strong> a cozinha e a gerência recebem novos pedidos e mudanças de status por SignalR, sem precisar atualizar a tela.</li><li><strong>Segurança:</strong> as senhas são gravadas apenas como <em>hash</em> (PBKDF2), e as rotas da equipe exigem token JWT com o perfil correto.</li></ul></body></html>

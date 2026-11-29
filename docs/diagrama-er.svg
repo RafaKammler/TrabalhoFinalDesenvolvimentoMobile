@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="880" viewBox="0 0 1530 880" font-family="Segoe UI, Open Sans, Arial, sans-serif">
+<rect width="1530" height="880" fill="#FFFFFF"/>
+<text x="40" y="38" font-size="22" font-weight="600" fill="#532718">Menuz — Diagrama Entidade-Relacionamento (PostgreSQL)</text>
+<path d="M330 114.0 H375.0 V258.0 H420" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="340" y1="107.0" x2="340" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="350" y1="107.0" x2="350" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="420" y1="250.0" x2="406" y2="258.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="420" y1="266.0" x2="406" y2="258.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="420" y1="258.0" x2="406" y2="258.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="374" y="252.0" font-size="11" fill="#8A6F63">1 : N</text>
+<path d="M710 114.0 H765.0 V108.0 H820" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="720" y1="107.0" x2="720" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="730" y1="107.0" x2="730" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="820" y1="100.0" x2="806" y2="108.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="116.0" x2="806" y2="108.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="108.0" x2="806" y2="108.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="774" y="102.0" font-size="11" fill="#8A6F63">1 : N</text>
+<path d="M710 114.0 H765.0 V268.0 H820" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="720" y1="107.0" x2="720" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="730" y1="107.0" x2="730" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="820" y1="260.0" x2="806" y2="268.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="276.0" x2="806" y2="268.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="268.0" x2="806" y2="268.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="774" y="262.0" font-size="11" fill="#8A6F63">1 : N</text>
+<path d="M710 114.0 H765.0 V428.0 H820" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="720" y1="107.0" x2="720" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="730" y1="107.0" x2="730" y2="121.0" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="820" y1="420.0" x2="806" y2="428.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="436.0" x2="806" y2="428.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="428.0" x2="806" y2="428.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="774" y="422.0" font-size="11" fill="#8A6F63">1 : N</text>
+<path d="M330 604.0 H375.0 V588.0 H420" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="340" y1="597.0" x2="340" y2="611.0" stroke="#6B4F43" stroke-width="1.6"/><circle cx="352.0" cy="604.0" r="5" fill="#FFF" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="420" y1="580.0" x2="406" y2="588.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="420" y1="596.0" x2="406" y2="588.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="420" y1="588.0" x2="406" y2="588.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="374" y="582.0" font-size="11" fill="#8A6F63">0..1 : N</text>
+<path d="M710 564.0 H765.0 V628.0 H820" fill="none" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="720" y1="557.0" x2="720" y2="571.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="730" y1="557.0" x2="730" y2="571.0" stroke="#6B4F43" stroke-width="1.6"/>
+<line x1="820" y1="620.0" x2="806" y2="628.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="636.0" x2="806" y2="628.0" stroke="#6B4F43" stroke-width="1.6"/><line x1="820" y1="628.0" x2="806" y2="628.0" stroke="#6B4F43" stroke-width="1.6"/>
+<text x="774" y="622.0" font-size="11" fill="#8A6F63">1 : N</text>
+<path d="M965.0 560 V520 H740 V292 H565.0 V270" fill="none" stroke="#8A6F63" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="430" y="312" font-size="11.5" fill="#8A6F63">OrderItems.ProductId: referência lógica (sem FK),</text>
+<text x="430" y="328" font-size="11.5" fill="#8A6F63">o item guarda nome e preço da época do pedido.</text>
+<rect x="40" y="70" width="290" height="104" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M40 78 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="52" y="91" font-size="14" font-weight="600" fill="#FFFFFF">Categories</text>
+<text x="50" y="118.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="78" y="118.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="320" y="118.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="41" y="126" width="288" height="24" fill="#FBF7F1"/>
+<text x="50" y="142.5" font-size="10.5" font-weight="700" fill="#C25F00">UQ</text>
+<text x="78" y="142.5" font-size="12.5" font-weight="400" fill="#532718">Name</text>
+<text x="320" y="142.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(80)</text>
+<text x="78" y="166.5" font-size="12.5" font-weight="400" fill="#532718">DisplayOrder</text>
+<text x="320" y="166.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="420" y="70" width="290" height="200" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M420 78 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="432" y="91" font-size="14" font-weight="600" fill="#FFFFFF">Products</text>
+<text x="430" y="118.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="458" y="118.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="700" y="118.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="421" y="126" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="142.5" font-size="12.5" font-weight="400" fill="#532718">Name</text>
+<text x="700" y="142.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(120)</text>
+<text x="458" y="166.5" font-size="12.5" font-weight="400" fill="#532718">Description</text>
+<text x="700" y="166.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(500)</text>
+<rect x="421" y="174" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="190.5" font-size="12.5" font-weight="400" fill="#532718">BasePrice</text>
+<text x="700" y="190.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2)</text>
+<text x="458" y="214.5" font-size="12.5" font-weight="400" fill="#532718">ImageUrl</text>
+<text x="700" y="214.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(500) ?</text>
+<rect x="421" y="222" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="238.5" font-size="12.5" font-weight="400" fill="#532718">IsAvailable</text>
+<text x="700" y="238.5" font-size="11.5" fill="#8A6F63" text-anchor="end">boolean</text>
+<text x="430" y="262.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="458" y="262.5" font-size="12.5" font-weight="400" fill="#532718">CategoryId</text>
+<text x="700" y="262.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="820" y="40" width="290" height="128" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M820 48 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="832" y="61" font-size="14" font-weight="600" fill="#FFFFFF">ProductSizes</text>
+<text x="830" y="88.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="858" y="88.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1100" y="88.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="821" y="96" width="288" height="24" fill="#FBF7F1"/>
+<text x="830" y="112.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="858" y="112.5" font-size="12.5" font-weight="400" fill="#532718">ProductId</text>
+<text x="1100" y="112.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="858" y="136.5" font-size="12.5" font-weight="400" fill="#532718">Name</text>
+<text x="1100" y="136.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(60)</text>
+<rect x="821" y="144" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="160.5" font-size="12.5" font-weight="400" fill="#532718">PriceDelta</text>
+<text x="1100" y="160.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2)</text>
+<rect x="820" y="200" width="290" height="128" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M820 208 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="832" y="221" font-size="14" font-weight="600" fill="#FFFFFF">ProductAddons</text>
+<text x="830" y="248.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="858" y="248.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1100" y="248.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="821" y="256" width="288" height="24" fill="#FBF7F1"/>
+<text x="830" y="272.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="858" y="272.5" font-size="12.5" font-weight="400" fill="#532718">ProductId</text>
+<text x="1100" y="272.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="858" y="296.5" font-size="12.5" font-weight="400" fill="#532718">Name</text>
+<text x="1100" y="296.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(60)</text>
+<rect x="821" y="304" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="320.5" font-size="12.5" font-weight="400" fill="#532718">Price</text>
+<text x="1100" y="320.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2)</text>
+<rect x="820" y="360" width="290" height="128" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M820 368 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="832" y="381" font-size="14" font-weight="600" fill="#FFFFFF">ProductIngredients</text>
+<text x="830" y="408.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="858" y="408.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1100" y="408.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="821" y="416" width="288" height="24" fill="#FBF7F1"/>
+<text x="830" y="432.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="858" y="432.5" font-size="12.5" font-weight="400" fill="#532718">ProductId</text>
+<text x="1100" y="432.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="858" y="456.5" font-size="12.5" font-weight="400" fill="#532718">Name</text>
+<text x="1100" y="456.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(60)</text>
+<rect x="821" y="464" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="480.5" font-size="12.5" font-weight="400" fill="#532718">IsRemovable</text>
+<text x="1100" y="480.5" font-size="11.5" fill="#8A6F63" text-anchor="end">boolean</text>
+<rect x="40" y="560" width="290" height="176" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M40 568 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="52" y="581" font-size="14" font-weight="600" fill="#FFFFFF">Bills</text>
+<text x="50" y="608.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="78" y="608.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="320" y="608.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="41" y="616" width="288" height="24" fill="#FBF7F1"/>
+<text x="78" y="632.5" font-size="12.5" font-weight="400" fill="#532718">TableNumber</text>
+<text x="320" y="632.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="78" y="656.5" font-size="12.5" font-weight="400" fill="#532718">Status</text>
+<text x="320" y="656.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(20)</text>
+<rect x="41" y="664" width="288" height="24" fill="#FBF7F1"/>
+<text x="78" y="680.5" font-size="12.5" font-weight="400" fill="#532718">OpenedAt</text>
+<text x="320" y="680.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz</text>
+<text x="78" y="704.5" font-size="12.5" font-weight="400" fill="#532718">ClosedAt</text>
+<text x="320" y="704.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<rect x="41" y="712" width="288" height="24" fill="#FBF7F1"/>
+<text x="78" y="728.5" font-size="12.5" font-weight="400" fill="#532718">TotalPaid</text>
+<text x="320" y="728.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2) ?</text>
+<rect x="420" y="520" width="290" height="320" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M420 528 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="432" y="541" font-size="14" font-weight="600" fill="#FFFFFF">Orders</text>
+<text x="430" y="568.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="458" y="568.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="700" y="568.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="421" y="576" width="288" height="24" fill="#FBF7F1"/>
+<text x="430" y="592.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="458" y="592.5" font-size="12.5" font-weight="400" fill="#532718">BillId</text>
+<text x="700" y="592.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer ?</text>
+<text x="458" y="616.5" font-size="12.5" font-weight="400" fill="#532718">TableNumber</text>
+<text x="700" y="616.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="421" y="624" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="640.5" font-size="12.5" font-weight="400" fill="#532718">Status</text>
+<text x="700" y="640.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="458" y="664.5" font-size="12.5" font-weight="400" fill="#532718">Total</text>
+<text x="700" y="664.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2)</text>
+<rect x="421" y="672" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="688.5" font-size="12.5" font-weight="400" fill="#532718">CreatedAt</text>
+<text x="700" y="688.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz</text>
+<text x="458" y="712.5" font-size="12.5" font-weight="400" fill="#532718">ClientSentAt</text>
+<text x="700" y="712.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<rect x="421" y="720" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="736.5" font-size="12.5" font-weight="400" fill="#532718">KitchenReceivedAt</text>
+<text x="700" y="736.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<text x="458" y="760.5" font-size="12.5" font-weight="400" fill="#532718">PreparingAt</text>
+<text x="700" y="760.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<rect x="421" y="768" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="784.5" font-size="12.5" font-weight="400" fill="#532718">ReadyAt</text>
+<text x="700" y="784.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<text x="458" y="808.5" font-size="12.5" font-weight="400" fill="#532718">DeliveredAt</text>
+<text x="700" y="808.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<rect x="421" y="816" width="288" height="24" fill="#FBF7F1"/>
+<text x="458" y="832.5" font-size="12.5" font-weight="400" fill="#532718">CancelledAt</text>
+<text x="700" y="832.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz ?</text>
+<rect x="820" y="560" width="290" height="272" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M820 568 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="832" y="581" font-size="14" font-weight="600" fill="#FFFFFF">OrderItems</text>
+<text x="830" y="608.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="858" y="608.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1100" y="608.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="821" y="616" width="288" height="24" fill="#FBF7F1"/>
+<text x="830" y="632.5" font-size="10.5" font-weight="700" fill="#C25F00">FK</text>
+<text x="858" y="632.5" font-size="12.5" font-weight="400" fill="#532718">OrderId</text>
+<text x="1100" y="632.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<text x="858" y="656.5" font-size="12.5" font-weight="400" fill="#532718">ProductId</text>
+<text x="1100" y="656.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="821" y="664" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="680.5" font-size="12.5" font-weight="400" fill="#532718">ProductName</text>
+<text x="1100" y="680.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(120)</text>
+<text x="858" y="704.5" font-size="12.5" font-weight="400" fill="#532718">SizeName</text>
+<text x="1100" y="704.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(60) ?</text>
+<rect x="821" y="712" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="728.5" font-size="12.5" font-weight="400" fill="#532718">Addons</text>
+<text x="1100" y="728.5" font-size="11.5" fill="#8A6F63" text-anchor="end">text[]</text>
+<text x="858" y="752.5" font-size="12.5" font-weight="400" fill="#532718">RemovedIngredients</text>
+<text x="1100" y="752.5" font-size="11.5" fill="#8A6F63" text-anchor="end">text[]</text>
+<rect x="821" y="760" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="776.5" font-size="12.5" font-weight="400" fill="#532718">Notes</text>
+<text x="1100" y="776.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(200) ?</text>
+<text x="858" y="800.5" font-size="12.5" font-weight="400" fill="#532718">UnitPrice</text>
+<text x="1100" y="800.5" font-size="11.5" fill="#8A6F63" text-anchor="end">numeric(10,2)</text>
+<rect x="821" y="808" width="288" height="24" fill="#FBF7F1"/>
+<text x="858" y="824.5" font-size="12.5" font-weight="400" fill="#532718">Quantity</text>
+<text x="1100" y="824.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="1200" y="70" width="290" height="200" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M1200 78 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="1212" y="91" font-size="14" font-weight="600" fill="#FFFFFF">Users</text>
+<text x="1210" y="118.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="1238" y="118.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1480" y="118.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer</text>
+<rect x="1201" y="126" width="288" height="24" fill="#FBF7F1"/>
+<text x="1210" y="142.5" font-size="10.5" font-weight="700" fill="#C25F00">UQ</text>
+<text x="1238" y="142.5" font-size="12.5" font-weight="400" fill="#532718">Username</text>
+<text x="1480" y="142.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(40)</text>
+<text x="1238" y="166.5" font-size="12.5" font-weight="400" fill="#532718">DisplayName</text>
+<text x="1480" y="166.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(80)</text>
+<rect x="1201" y="174" width="288" height="24" fill="#FBF7F1"/>
+<text x="1238" y="190.5" font-size="12.5" font-weight="400" fill="#532718">PasswordHash</text>
+<text x="1480" y="190.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(200)</text>
+<text x="1238" y="214.5" font-size="12.5" font-weight="400" fill="#532718">Role</text>
+<text x="1480" y="214.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(20)</text>
+<rect x="1201" y="222" width="288" height="24" fill="#FBF7F1"/>
+<text x="1238" y="238.5" font-size="12.5" font-weight="400" fill="#532718">IsActive</text>
+<text x="1480" y="238.5" font-size="11.5" fill="#8A6F63" text-anchor="end">boolean</text>
+<text x="1238" y="262.5" font-size="12.5" font-weight="400" fill="#532718">CreatedAt</text>
+<text x="1480" y="262.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz</text>
+<rect x="1200" y="330" width="290" height="152" rx="8" fill="#FFFFFF" stroke="#D6C3B2" stroke-width="1.4"/>
+<path d="M1200 338 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v24 h-290 z" fill="#F77F00"/>
+<text x="1212" y="351" font-size="14" font-weight="600" fill="#FFFFFF">Settings</text>
+<text x="1210" y="378.5" font-size="10.5" font-weight="700" fill="#C25F00">PK</text>
+<text x="1238" y="378.5" font-size="12.5" font-weight="600" fill="#532718">Id</text>
+<text x="1480" y="378.5" font-size="11.5" fill="#8A6F63" text-anchor="end">integer (=1)</text>
+<rect x="1201" y="386" width="288" height="24" fill="#FBF7F1"/>
+<text x="1238" y="402.5" font-size="12.5" font-weight="400" fill="#532718">RestaurantName</text>
+<text x="1480" y="402.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(40)</text>
+<text x="1238" y="426.5" font-size="12.5" font-weight="400" fill="#532718">AccentKey</text>
+<text x="1480" y="426.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(20)</text>
+<rect x="1201" y="434" width="288" height="24" fill="#FBF7F1"/>
+<text x="1238" y="450.5" font-size="12.5" font-weight="400" fill="#532718">ThemeMode</text>
+<text x="1480" y="450.5" font-size="11.5" fill="#8A6F63" text-anchor="end">varchar(10)</text>
+<text x="1238" y="474.5" font-size="12.5" font-weight="400" fill="#532718">UpdatedAt</text>
+<text x="1480" y="474.5" font-size="11.5" fill="#8A6F63" text-anchor="end">timestamptz</text>
+<rect x="1200" y="520" width="290" height="200" rx="8" fill="#FBF7F1" stroke="#D6C3B2"/>
+<text x="1214" y="546" font-size="13" font-weight="600" fill="#532718" xml:space="preserve">Legenda</text>
+<text x="1214" y="570" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">PK  chave primária     FK  chave estrangeira</text>
+<text x="1214" y="594" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">UQ  valor único        ?  aceita nulo</text>
+<text x="1214" y="618" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">||  exatamente um     o|  zero ou um</text>
+<text x="1214" y="642" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">pé de galinha  muitos</text>
+<text x="1214" y="666" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">Users e Settings não se relacionam</text>
+<text x="1214" y="690" font-size="11.5" font-weight="400" fill="#532718" xml:space="preserve">com as demais tabelas.</text>
+</svg>
