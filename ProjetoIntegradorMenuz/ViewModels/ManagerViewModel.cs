@@ -290,13 +290,30 @@ namespace ProjetoIntegradorMenuz.ViewModels
 
         // ---------------- Usuários ----------------
 
+        /// <summary>Usuários exibidos (já filtrados pela busca).</summary>
         public ObservableCollection<ManagerUserViewModel> Users { get; } = new();
+        private List<ManagerUserViewModel> _allUsers = new();
         public bool HasUsers => Users.Count > 0;
         public bool HasNoUsers => Users.Count == 0;
 
-        public string UsersSummary => Users.Count == 0
+        public string UsersSummary => _allUsers.Count == 0
             ? "Nenhum usuário cadastrado."
-            : $"{Users.Count(u => u.IsActive)} ativos de {Users.Count} {(Users.Count == 1 ? "usuário" : "usuários")}";
+            : $"{_allUsers.Count(u => u.IsActive)} ativos de {_allUsers.Count} {(_allUsers.Count == 1 ? "usuário" : "usuários")}";
+
+        /// <summary>Busca em tempo real por nome, login ou perfil.</summary>
+        [ObservableProperty]
+        private string userSearch = string.Empty;
+
+        partial void OnUserSearchChanged(string value) => ApplyUserFilter();
+
+        private void ApplyUserFilter()
+        {
+            Users.Clear();
+            foreach (var u in _allUsers.Where(u => TextSearch.Matches(UserSearch, u.Title, u.Subtitle, u.RoleText)))
+                Users.Add(u);
+            OnPropertyChanged(nameof(HasUsers));
+            OnPropertyChanged(nameof(HasNoUsers));
+        }
 
         // ---------------- Mesas abertas ----------------
 
@@ -314,6 +331,12 @@ namespace ProjetoIntegradorMenuz.ViewModels
         public ObservableCollection<CategoryFilterViewModel> CategoryFilters { get; } = new();
         public ObservableCollection<ManagerProductViewModel> Products { get; } = new();
         private CategoryAdmin? _categoryFilter;
+
+        /// <summary>Busca em tempo real por nome do produto ou categoria (combina com o filtro de categoria).</summary>
+        [ObservableProperty]
+        private string productSearch = string.Empty;
+
+        partial void OnProductSearchChanged(string value) => ApplyProductFilter();
 
         // ---------------- Ciclo de vida ----------------
 
@@ -439,6 +462,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
                 card.Update(await _admin.SetOrderStatusAsync(card.Id, OrderStatus.Cancelled));
                 await ReloadDashboardAsync();
             }, showBusy: false);
+            if (!HasError) await Notify.ToastAsync($"Pedido #{card.Id} cancelado");
         }
 
         // ---------------- Ações: usuários ----------------
@@ -500,6 +524,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
                 await _admin.CreateCategoryAsync(new SaveCategoryRequest { Name = name.Trim(), DisplayOrder = order });
                 BuildCategoryFilters(await _admin.GetCategoriesAsync());
             }, showBusy: false);
+            if (!HasError) await Notify.ToastAsync($"Categoria \"{name.Trim()}\" criada");
         }
 
         /// <summary>Toque longo/botão na categoria selecionada: renomear ou excluir.</summary>
@@ -520,6 +545,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
                     await _admin.UpdateCategoryAsync(category.Id, new SaveCategoryRequest { Name = name.Trim(), DisplayOrder = category.DisplayOrder });
                     await ReloadMenuAsync();
                 }, showBusy: false);
+                if (!HasError) await Notify.ToastAsync("Categoria renomeada");
             }
             else if (action == "Excluir")
             {
@@ -533,6 +559,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
                     _categoryFilter = null;
                     BuildCategoryFilters(await _admin.GetCategoriesAsync());
                 }, showBusy: false);
+                if (!HasError) await Notify.ToastAsync($"Categoria \"{category.Name}\" excluída");
             }
         }
 
@@ -544,6 +571,8 @@ namespace ProjetoIntegradorMenuz.ViewModels
             try
             {
                 await RunAsync(async () => item.Update(await _admin.SetAvailabilityAsync(item.Id, !item.IsAvailable)), showBusy: false);
+                if (!HasError)
+                    await Notify.ToastAsync(item.IsAvailable ? $"{item.Name} disponível no cardápio" : $"{item.Name} indisponível no cardápio");
             }
             finally
             {
@@ -633,12 +662,9 @@ namespace ProjetoIntegradorMenuz.ViewModels
             try
             {
                 var users = await _admin.GetUsersAsync();
-                Users.Clear();
-                foreach (var u in users)
-                    Users.Add(new ManagerUserViewModel(u));
+                _allUsers = users.Select(u => new ManagerUserViewModel(u)).ToList();
+                ApplyUserFilter();
 
-                OnPropertyChanged(nameof(HasUsers));
-                OnPropertyChanged(nameof(HasNoUsers));
                 OnPropertyChanged(nameof(UsersSummary));
                 OnPropertyChanged(nameof(PageSubtitle));
             }
@@ -728,7 +754,9 @@ namespace ProjetoIntegradorMenuz.ViewModels
         private void ApplyProductFilter()
         {
             Products.Clear();
-            foreach (var p in _allProducts.Where(p => _categoryFilter is null || p.Product.CategoryId == _categoryFilter.Id))
+            foreach (var p in _allProducts.Where(p =>
+                         (_categoryFilter is null || p.Product.CategoryId == _categoryFilter.Id) &&
+                         TextSearch.Matches(ProductSearch, p.Name, p.CategoryName)))
                 Products.Add(p);
             OnPropertyChanged(nameof(HasCategorySelected));
             OnPropertyChanged(nameof(ShowEditCategory));

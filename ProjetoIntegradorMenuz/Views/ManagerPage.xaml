@@ -527,7 +527,7 @@
                 </Grid>
 
                 <!-- ================= Cardápio ================= -->
-                <Grid IsVisible="{Binding IsMenu}" RowDefinitions="Auto,*">
+                <Grid IsVisible="{Binding IsMenu}" RowDefinitions="Auto,Auto,*">
                     <ScrollView HorizontalScrollBarVisibility="Never" Orientation="Horizontal">
                         <HorizontalStackLayout
                             Padding="32,0,32,12"
@@ -560,8 +560,19 @@
                         </HorizontalStackLayout>
                     </ScrollView>
 
-                    <Border
+                    <!-- Busca em tempo real (combina com o filtro de categoria acima) -->
+                    <SearchBar
                         Grid.Row="1"
+                        Margin="32,0,32,12"
+                        BackgroundColor="{DynamicResource MzSurface}"
+                        CancelButtonColor="{DynamicResource MzTextMuted}"
+                        Placeholder="Buscar produto por nome ou categoria"
+                        PlaceholderColor="{DynamicResource MzTextSubtle}"
+                        Text="{Binding ProductSearch}"
+                        TextColor="{DynamicResource MzText}" />
+
+                    <Border
+                        Grid.Row="2"
                         Margin="32,0,32,24"
                         Padding="0"
                         Style="{StaticResource MzCard}">
@@ -578,7 +589,7 @@
                                         Margin="20,32"
                                         HorizontalOptions="Center"
                                         Style="{StaticResource MzMuted}"
-                                        Text="Nenhum produto nesta categoria." />
+                                        Text="Nenhum produto encontrado." />
                                 </CollectionView.EmptyView>
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate x:DataType="vm:ManagerProductViewModel">
@@ -660,6 +671,15 @@
                     Style="{StaticResource MzCard}"
                     VerticalOptions="Start">
                     <VerticalStackLayout>
+                        <!-- Busca em tempo real -->
+                        <SearchBar
+                            Margin="12,12,12,0"
+                            BackgroundColor="{DynamicResource MzSurface}"
+                            CancelButtonColor="{DynamicResource MzTextMuted}"
+                            Placeholder="Buscar usuário por nome, login ou perfil"
+                            PlaceholderColor="{DynamicResource MzTextSubtle}"
+                            Text="{Binding UserSearch}"
+                            TextColor="{DynamicResource MzText}" />
                         <Grid Padding="20,12" ColumnDefinitions="*,140,130,48" ColumnSpacing="16">
                             <Label Style="{StaticResource MzColumnHeader}" Text="Nome" />
                             <Label Grid.Column="1" Style="{StaticResource MzColumnHeader}" Text="Perfil" />

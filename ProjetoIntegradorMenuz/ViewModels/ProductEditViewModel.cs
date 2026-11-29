@@ -256,7 +256,11 @@ namespace ProjetoIntegradorMenuz.ViewModels
                 else await _admin.UpdateProductAsync(_id, request);
             });
 
-            if (saved) await Shell.Current.GoToAsync("..");
+            if (saved)
+            {
+                await Shell.Current.GoToAsync("..");
+                await Notify.ToastAsync(IsNew ? $"Produto \"{request.Name}\" cadastrado" : "Alterações salvas");
+            }
         }
 
         [RelayCommand]
@@ -272,7 +276,10 @@ namespace ProjetoIntegradorMenuz.ViewModels
             if (!confirm) return;
 
             if (await RunAsync(() => _admin.DeleteProductAsync(_id)))
+            {
                 await Shell.Current.GoToAsync("..");
+                await Notify.ToastAsync($"Produto \"{Name}\" excluído");
+            }
         }
 
         [RelayCommand]

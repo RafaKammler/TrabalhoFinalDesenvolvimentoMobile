@@ -1,5 +1,6 @@
 namespace ProjetoIntegradorMenuz.Views;
 
+/// <summary>Confirmação do pedido, exibida como página modal (PushModalAsync) por cima do carrinho.</summary>
 public partial class OrderSuccessPage : ContentPage
 {
     public OrderSuccessPage()
@@ -7,15 +8,23 @@ public partial class OrderSuccessPage : ContentPage
         InitializeComponent();
     }
 
-    private async void Acompanhar_Clicked(object sender, EventArgs e)
+    private async void Acompanhar_Clicked(object sender, EventArgs e) => await CloseAsync(openMyOrders: true);
+
+    private async void VoltarMenu_Clicked(object sender, EventArgs e) => await CloseAsync(openMyOrders: false);
+
+    // Voltar (Android) no modal equivale a "Voltar ao cardápio".
+    protected override bool OnBackButtonPressed()
     {
-        // Volta ao cardápio e abre "Meus pedidos" por cima, para o botão voltar levar ao cardápio.
-        await Navigation.PopToRootAsync();
-        await Shell.Current.GoToAsync(nameof(MyOrdersPage));
+        _ = CloseAsync(openMyOrders: false);
+        return true;
     }
 
-    private async void VoltarMenu_Clicked(object sender, EventArgs e)
+    /// <summary>Fecha o modal, tira o carrinho da pilha e, se pedido, abre "Meus pedidos" por cima do cardápio.</summary>
+    private async Task CloseAsync(bool openMyOrders)
     {
-        await Navigation.PopToRootAsync();
+        await Navigation.PopModalAsync();
+        await Shell.Current.Navigation.PopToRootAsync(false);
+        if (openMyOrders)
+            await Shell.Current.GoToAsync(nameof(MyOrdersPage));
     }
 }

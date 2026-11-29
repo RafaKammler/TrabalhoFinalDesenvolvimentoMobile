@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ProjetoIntegradorMenuz.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ProjetoIntegradorMenuz.Controls"
+    xmlns:models="clr-namespace:ProjetoIntegradorMenuz.Models"
+    xmlns:vm="clr-namespace:ProjetoIntegradorMenuz.ViewModels"
+    x:Name="PageRoot"
+    x:DataType="vm:HomeViewModel"
+    Title="Início"
+    BackgroundColor="{DynamicResource MzBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24,28"
+            MaximumWidthRequest="880"
+            Spacing="24">
+
+            <!-- Boas-vindas -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <Border
+                    HeightRequest="56"
+                    Style="{StaticResource MzLogo}"
+                    WidthRequest="56">
+                    <Label
+                        FontSize="26"
+                        Style="{StaticResource MzLogoLabel}"
+                        Text="{Binding Theme.Initial}" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Style="{StaticResource MzPageTitle}" Text="{Binding Theme.RestaurantName, StringFormat='Bem-vindo ao {0}'}" />
+                    <Label Style="{StaticResource MzMuted}" Text="Escolha por onde começar ou abra o menu lateral." />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Ação principal -->
+            <Button
+                Command="{Binding OpenMenuCommand}"
+                HorizontalOptions="Fill"
+                Style="{StaticResource MzPrimaryButton}"
+                Text="Ver cardápio e fazer pedido" />
+
+            <!-- Atalhos: cada cartão leva a uma área do app -->
+            <Label Style="{StaticResource MzSection}" Text="Áreas do app" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Shortcuts}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:HomeMenuItem">
+                        <Border Padding="18" Style="{StaticResource MzCard}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.GoToCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid
+                                ColumnDefinitions="Auto,*,Auto"
+                                ColumnSpacing="14"
+                                RowDefinitions="Auto,Auto"
+                                RowSpacing="2">
+                                <Border
+                                    Grid.RowSpan="2"
+                                    BackgroundColor="{DynamicResource MzPrimarySoft}"
+                                    HeightRequest="44"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center"
+                                    WidthRequest="44">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <controls:MzIcon
+                                        Color="{DynamicResource MzPrimaryStrong}"
+                                        Name="{Binding Icon}"
+                                        Size="20" />
+                                </Border>
+                                <Label
+                                    Grid.Column="1"
+                                    Style="{StaticResource MzName}"
+                                    Text="{Binding Title}" />
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    LineBreakMode="WordWrap"
+                                    MaxLines="3"
+                                    Style="{StaticResource MzCaption}"
+                                    Text="{Binding Description}" />
+                                <controls:MzIcon
+                                    Grid.RowSpan="2"
+                                    Grid.Column="2"
+                                    Color="{DynamicResource MzTextSubtle}"
+                                    Name="chevron-right"
+                                    Size="18"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

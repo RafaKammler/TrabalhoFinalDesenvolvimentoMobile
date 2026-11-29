@@ -72,12 +72,21 @@
                         <VerticalStackLayout Grid.Column="1" Spacing="16">
                             <VerticalStackLayout Spacing="6">
                                 <Label Style="{StaticResource MzFieldLabel}" Text="Perfil" />
-                                <Border Style="{StaticResource MzInput}">
-                                    <Picker
-                                        ItemDisplayBinding="{Binding Label, x:DataType=vm:RoleOption}"
-                                        ItemsSource="{Binding Roles}"
-                                        SelectedItem="{Binding SelectedRole}" />
-                                </Border>
+                                <!-- Escolha exclusiva do perfil: RadioButtons do mesmo grupo -->
+                                <HorizontalStackLayout
+                                    BindableLayout.ItemsSource="{Binding Roles}"
+                                    RadioButtonGroup.GroupName="UserRole"
+                                    RadioButtonGroup.SelectedValue="{Binding SelectedRole}"
+                                    Spacing="24">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:RoleOption">
+                                            <RadioButton
+                                                Content="{Binding Label}"
+                                                TextColor="{DynamicResource MzText}"
+                                                Value="{Binding .}" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </HorizontalStackLayout>
                             </VerticalStackLayout>
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                 <VerticalStackLayout VerticalOptions="Center">

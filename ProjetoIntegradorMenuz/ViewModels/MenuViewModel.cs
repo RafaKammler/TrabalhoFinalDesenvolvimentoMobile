@@ -14,9 +14,12 @@ namespace ProjetoIntegradorMenuz.ViewModels
         // Cache dos itens por categoria: trocar de aba não recria views nem baixa imagens de novo.
         private readonly Dictionary<int, IReadOnlyList<ProductItemViewModel>> _cache = new();
 
-        public MenuViewModel(MenuApiService api, CartService cart, TableService table, ThemeService theme)
+        private readonly AppNavigator _navigator;
+
+        public MenuViewModel(MenuApiService api, CartService cart, TableService table, ThemeService theme, AppNavigator navigator)
         {
             _api = api;
+            _navigator = navigator;
             Cart = cart;
             Table = table;
             Theme = theme;
@@ -51,6 +54,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
 
         // A lista é trocada de uma vez só (uma notificação), em vez de Clear + Add item a item.
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(SectionCount))]
         private IReadOnlyList<ProductItemViewModel> products = Array.Empty<ProductItemViewModel>();
 
         [ObservableProperty]
@@ -58,9 +62,10 @@ namespace ProjetoIntegradorMenuz.ViewModels
         [NotifyPropertyChangedFor(nameof(SectionCount))]
         private Category? selectedCategory;
 
-        public string SectionCount => SelectedCategory is { } c
-            ? (c.Products.Count == 1 ? "1 item" : $"{c.Products.Count} itens")
-            : string.Empty;
+        // Conta os itens exibidos (já considerando a busca).
+        public string SectionCount => SelectedCategory is null
+            ? string.Empty
+            : (Products.Count == 1 ? "1 item" : $"{Products.Count} itens");
 
         [ObservableProperty]
         private bool isBusy;
@@ -81,13 +86,35 @@ namespace ProjetoIntegradorMenuz.ViewModels
                 return;
             }
 
-            if (!_cache.TryGetValue(value.Id, out var list))
+            ApplyProductFilter();
+        }
+
+        /// <summary>Texto da busca: filtra os produtos da categoria em tempo real (nome ou descrição).</summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasSearch))]
+        private string searchText = string.Empty;
+
+        public bool HasSearch => !string.IsNullOrWhiteSpace(SearchText);
+
+        partial void OnSearchTextChanged(string value) => ApplyProductFilter();
+
+        private void ApplyProductFilter()
+        {
+            if (SelectedCategory is not { } category)
             {
-                list = value.Products.Select(p => new ProductItemViewModel(p)).ToList();
-                _cache[value.Id] = list;
+                Products = Array.Empty<ProductItemViewModel>();
+                return;
             }
 
-            Products = list;
+            if (!_cache.TryGetValue(category.Id, out var list))
+            {
+                list = category.Products.Select(p => new ProductItemViewModel(p)).ToList();
+                _cache[category.Id] = list;
+            }
+
+            Products = HasSearch
+                ? list.Where(p => TextSearch.Matches(SearchText, p.Name, p.Description)).ToList()
+                : list;
         }
 
         [RelayCommand]
@@ -100,6 +127,14 @@ namespace ProjetoIntegradorMenuz.ViewModels
 
             SelectedCategory = chip.Category;
         }
+        /// <summary>Volta para a tela inicial (FlyoutPage).</summary>
+        [RelayCommand]
+        private async Task GoHomeAsync()
+        {
+            Customization = null;
+            await _navigator.ShowHomeAsync();
+        }
+
         [RelayCommand]
         private async Task OpenStaffAsync() =>
             await Shell.Current.GoToAsync(nameof(LoginPage));
@@ -171,6 +206,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
 
             Cart.Add(new CartItem(item.Product, size: item.Product.Sizes.FirstOrDefault()));
             _ = item.FlashAddedAsync();
+            _ = Notify.ToastAsync($"{item.Name} adicionado ao pedido");
         }
 
         /// <summary>Toque no card: abre os detalhes/personalização do produto.</summary>
@@ -192,6 +228,7 @@ namespace ProjetoIntegradorMenuz.ViewModels
 
             Cart.Add(Customization.BuildCartItem());
             _ = Customization.Item.FlashAddedAsync();
+            _ = Notify.ToastAsync($"{Customization.Item.Name} adicionado ao pedido");
             Customization = null;
         }
 

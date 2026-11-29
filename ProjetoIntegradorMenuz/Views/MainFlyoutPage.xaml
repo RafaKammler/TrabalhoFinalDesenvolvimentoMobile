@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Raiz do app: FlyoutPage.
+    - Flyout: menu lateral (ListView com as áreas do app).
+    - Detail: NavigationPage com a tela inicial (criada no code-behind, porque HomePage vem da injeção de dependência).
+-->
+<FlyoutPage
+    x:Class="ProjetoIntegradorMenuz.Views.MainFlyoutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ProjetoIntegradorMenuz.Controls"
+    xmlns:models="clr-namespace:ProjetoIntegradorMenuz.Models"
+    xmlns:vm="clr-namespace:ProjetoIntegradorMenuz.ViewModels"
+    x:Name="PageRoot"
+    x:DataType="vm:HomeViewModel"
+    FlyoutLayoutBehavior="Popover">
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menu" BackgroundColor="{DynamicResource MzSidebar}">
+            <Grid Padding="0,24,0,16" RowDefinitions="Auto,Auto,*,Auto">
+
+                <!-- Cabeçalho: logotipo e nome do estabelecimento -->
+                <Grid Padding="20,0,20,20" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource MzLogo}">
+                        <Label Style="{StaticResource MzLogoLabel}" Text="{Binding Theme.Initial}" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                        <Label
+                            FontFamily="OpenSansSemibold"
+                            FontSize="17"
+                            Text="{Binding Theme.RestaurantName}"
+                            TextColor="{DynamicResource MzSidebarText}" />
+                        <Label
+                            FontSize="12"
+                            Text="{Binding Table.DisplayText}"
+                            TextColor="{DynamicResource MzSidebarMuted}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <BoxView
+                    Grid.Row="1"
+                    Margin="20,0,20,12"
+                    HeightRequest="1"
+                    Color="{DynamicResource MzSidebarActive}" />
+
+                <!-- Itens do menu -->
+                <ListView
+                    Grid.Row="2"
+                    BackgroundColor="Transparent"
+                    HasUnevenRows="True"
+                    ItemsSource="{Binding MenuItems}"
+                    SelectionMode="None"
+                    SeparatorVisibility="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:HomeMenuItem">
+                            <ViewCell>
+                                <Grid
+                                    Padding="20,14"
+                                    ColumnDefinitions="Auto,*"
+                                    ColumnSpacing="14">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.GoToCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                    <controls:MzIcon
+                                        Color="{DynamicResource MzSidebarMuted}"
+                                        Name="{Binding Icon}"
+                                        Size="20"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="15"
+                                        Text="{Binding Title}"
+                                        TextColor="{DynamicResource MzSidebarText}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Label
+                    Grid.Row="3"
+                    Margin="20,0"
+                    FontSize="11"
+                    Text="Menuz · Trabalho Final de Desenvolvimento Mobile"
+                    TextColor="{DynamicResource MzSidebarMuted}" />
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+</FlyoutPage>

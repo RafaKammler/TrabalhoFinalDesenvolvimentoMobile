@@ -119,7 +119,11 @@ namespace ProjetoIntegradorMenuz.ViewModels
                 else await _admin.UpdateUserAsync(_id, request);
             });
 
-            if (ok) await Shell.Current.GoToAsync("..");
+            if (ok)
+            {
+                await Shell.Current.GoToAsync("..");
+                await Notify.ToastAsync(IsNew ? $"Usuário \"{request.DisplayName}\" cadastrado" : "Usuário atualizado");
+            }
         }
 
         [RelayCommand]

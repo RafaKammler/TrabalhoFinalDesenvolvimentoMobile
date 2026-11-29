@@ -50,7 +50,8 @@ namespace ProjetoIntegradorMenuz.Views
                 return;
             }
 
-            await Navigation.PushAsync(new OrderSuccessPage());
+            // Confirmação em página modal: fica por cima de tudo até o cliente escolher o próximo passo.
+            await Navigation.PushModalAsync(new OrderSuccessPage());
         }
     }
 }

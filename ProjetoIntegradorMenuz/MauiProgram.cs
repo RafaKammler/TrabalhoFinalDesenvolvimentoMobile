@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using ProjetoIntegradorMenuz.Services;
 using ProjetoIntegradorMenuz.ViewModels;
@@ -12,6 +13,7 @@ namespace ProjetoIntegradorMenuz
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit() // Toast (mensagens rápidas)
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -34,6 +36,13 @@ namespace ProjetoIntegradorMenuz
             builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<AdminApiService>();
             builder.Services.AddSingleton<ThemeService>();
+            builder.Services.AddSingleton<AppNavigator>();
+
+            // Tela inicial: FlyoutPage (menu lateral) + NavigationPage; o Shell do cardápio é reaproveitado
+            builder.Services.AddSingleton<HomeViewModel>();
+            builder.Services.AddSingleton<HomePage>();
+            builder.Services.AddSingleton<MainFlyoutPage>();
+            builder.Services.AddSingleton<AppShell>();
 
             // ViewModels
             builder.Services.AddSingleton<MenuViewModel>();

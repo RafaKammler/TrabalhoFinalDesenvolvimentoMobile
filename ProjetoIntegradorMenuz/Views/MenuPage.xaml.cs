@@ -38,6 +38,16 @@ namespace ProjetoIntegradorMenuz.Views
                 await _vm.LoadCommand.ExecuteAsync(null);
         }
 
+        /// <summary>Voltar (Android): fecha o detalhe do produto, se aberto; senão vai para a tela inicial.</summary>
+        protected override bool OnBackButtonPressed()
+        {
+            if (_vm.IsCustomizing)
+                _vm.Customization = null;
+            else
+                _vm.GoHomeCommand.Execute(null);
+            return true;
+        }
+
         // Larguras a partir das quais aparecem a lista lateral de categorias e o painel do pedido.
         private const double RailMinWidth = 760;
         private const double PanelMinWidth = 1180;

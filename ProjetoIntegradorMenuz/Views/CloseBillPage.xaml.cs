@@ -46,7 +46,7 @@ namespace ProjetoIntegradorMenuz.Views
             }
 
             _vm.Stop();
-            await Navigation.PushAsync(new PaymentDonePage(bill!.TotalPaid ?? bill.Total, bill.TableNumber));
+            await Navigation.PushModalAsync(new PaymentDonePage(bill!.TotalPaid ?? bill.Total, bill.TableNumber));
         }
     }
 }

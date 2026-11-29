@@ -21,11 +21,17 @@
         <Grid RowDefinitions="Auto,Auto,*">
 
             <!-- ================= Barra superior ================= -->
-            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Style="{StaticResource MzAppBar}">
-                <Border Style="{StaticResource MzLogo}">
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" Style="{StaticResource MzAppBar}">
+                <!-- Volta para a tela inicial (menu lateral) -->
+                <controls:MzButton
+                    Grid.Column="0"
+                    Command="{Binding GoHomeCommand}"
+                    Icon="arrow-left"
+                    Variant="Ghost" />
+                <Border Grid.Column="1" Style="{StaticResource MzLogo}">
                     <Label Style="{StaticResource MzLogoLabel}" Text="{Binding Theme.Initial}" />
                 </Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="2" Spacing="0" VerticalOptions="Center">
                     <Label Style="{StaticResource MzName}" Text="{Binding Theme.RestaurantName}" />
                     <HorizontalStackLayout Spacing="4">
                         <HorizontalStackLayout.GestureRecognizers>
@@ -40,13 +46,13 @@
                 </VerticalStackLayout>
 
                 <controls:MzButton
-                    Grid.Column="2"
+                    Grid.Column="3"
                     Command="{Binding OpenMyOrdersCommand}"
                     Icon="receipt"
                     Text="Meus pedidos"
                     Variant="Ghost" />
                 <controls:MzButton
-                    Grid.Column="3"
+                    Grid.Column="4"
                     Command="{Binding OpenStaffCommand}"
                     Icon="lock"
                     Text="Equipe"
@@ -55,7 +61,7 @@
                 <!-- Sacola (telas sem o painel do pedido) -->
                 <Grid
                     x:Name="HeaderCart"
-                    Grid.Column="4"
+                    Grid.Column="5"
                     HeightRequest="44"
                     VerticalOptions="Center"
                     WidthRequest="48">
@@ -154,7 +160,7 @@
                 </Grid>
 
                 <!-- ================= Produtos ================= -->
-                <Grid Grid.Column="1" RowDefinitions="Auto,*">
+                <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
 
                     <!-- Categorias em abas (celular) -->
                     <ScrollView
@@ -194,9 +200,20 @@
                         </HorizontalStackLayout>
                     </ScrollView>
 
+                    <!-- Busca em tempo real: filtra os produtos da categoria a cada letra digitada -->
+                    <SearchBar
+                        Grid.Row="1"
+                        Margin="24,12,24,0"
+                        BackgroundColor="{DynamicResource MzSurface}"
+                        CancelButtonColor="{DynamicResource MzTextMuted}"
+                        Placeholder="Buscar no cardápio (nome ou descrição)"
+                        PlaceholderColor="{DynamicResource MzTextSubtle}"
+                        Text="{Binding SearchText}"
+                        TextColor="{DynamicResource MzText}" />
+
                     <CollectionView
                         x:Name="ProductsList"
-                        Grid.Row="1"
+                        Grid.Row="2"
                         Margin="24,0"
                         ItemSizingStrategy="MeasureFirstItem"
                         ItemsSource="{Binding Products}"
@@ -220,6 +237,15 @@
                                     VerticalOptions="Center" />
                             </Grid>
                         </CollectionView.Header>
+
+                        <CollectionView.EmptyView>
+                            <Label
+                                Margin="0,32"
+                                HorizontalOptions="Center"
+                                IsVisible="{Binding HasSearch}"
+                                Style="{StaticResource MzMuted}"
+                                Text="Nenhum produto encontrado para a busca." />
+                        </CollectionView.EmptyView>
 
                         <CollectionView.Footer>
                             <BoxView x:Name="ListFooter" HeightRequest="104" Color="Transparent" />
@@ -283,7 +309,7 @@
                     </CollectionView>
 
                     <ActivityIndicator
-                        Grid.Row="1"
+                        Grid.Row="2"
                         HorizontalOptions="Center"
                         IsRunning="{Binding IsBusy}"
                         IsVisible="{Binding IsBusy}"
@@ -291,7 +317,7 @@
 
                     <!-- Erro ao carregar -->
                     <VerticalStackLayout
-                        Grid.Row="1"
+                        Grid.Row="2"
                         HorizontalOptions="Center"
                         IsVisible="{Binding HasError}"
                         MaximumWidthRequest="380"
@@ -319,7 +345,7 @@
                     <!-- Barra do pedido (telas sem o painel lateral) -->
                     <Border
                         x:Name="CartBar"
-                        Grid.Row="1"
+                        Grid.Row="2"
                         Margin="24,0,24,20"
                         Padding="0"
                         BackgroundColor="{DynamicResource MzText}"

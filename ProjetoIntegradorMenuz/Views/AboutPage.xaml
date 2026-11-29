@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- "Sobre o app": TabbedPage com três abas, aberta com PushAsync na NavigationPage da tela inicial. -->
+<TabbedPage
+    x:Class="ProjetoIntegradorMenuz.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Sobre o app"
+    BarBackgroundColor="{DynamicResource MzSurface}"
+    BarTextColor="{DynamicResource MzText}"
+    SelectedTabColor="{DynamicResource MzPrimary}"
+    UnselectedTabColor="{DynamicResource MzTextMuted}">
+
+    <!-- ===== Aba 1: o que é o app ===== -->
+    <ContentPage Title="O app" BackgroundColor="{DynamicResource MzBackground}">
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="24"
+                MaximumWidthRequest="760"
+                Spacing="14">
+                <Label Style="{StaticResource MzPageTitle}" Text="Menuz" />
+                <Label Style="{StaticResource MzBody}" Text="Cardápio digital para restaurantes. O cliente faz o pedido pelo tablet da mesa, a cozinha recebe em tempo real e a gerência administra o cardápio, a equipe e as contas." />
+
+                <Border Padding="18" Style="{StaticResource MzCard}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource MzSection}" Text="Funcionalidades" />
+                        <Label Style="{StaticResource MzBody}" Text="• Cardápio por categorias, com fotos, tamanhos, adicionais e remoção de ingredientes" />
+                        <Label Style="{StaticResource MzBody}" Text="• Carrinho, envio do pedido e acompanhamento do status" />
+                        <Label Style="{StaticResource MzBody}" Text="• Conta da mesa e fechamento (pagamento simulado)" />
+                        <Label Style="{StaticResource MzBody}" Text="• Cozinha (KDS): pedidos chegando em tempo real e avanço de status" />
+                        <Label Style="{StaticResource MzBody}" Text="• Gerência: CRUD de produtos, categorias e usuários, indicadores e aparência" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- ===== Aba 2: passo a passo ===== -->
+    <ContentPage Title="Como usar" BackgroundColor="{DynamicResource MzBackground}">
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="24"
+                MaximumWidthRequest="760"
+                Spacing="12">
+                <Label Style="{StaticResource MzTitle}" Text="Passo a passo" />
+
+                <Border Padding="18" Style="{StaticResource MzCard}">
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="12"
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                        RowSpacing="12">
+                        <Label Style="{StaticResource MzStrong}" Text="1." />
+                        <Label Grid.Column="1" Style="{StaticResource MzBody}" Text="Na tela inicial, toque em Cardápio e defina o número da mesa." />
+                        <Label Grid.Row="1" Style="{StaticResource MzStrong}" Text="2." />
+                        <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource MzBody}" Text="Escolha os produtos, personalize e adicione ao carrinho." />
+                        <Label Grid.Row="2" Style="{StaticResource MzStrong}" Text="3." />
+                        <Label Grid.Row="2" Grid.Column="1" Style="{StaticResource MzBody}" Text="Finalize o pedido e acompanhe o preparo em Meus pedidos." />
+                        <Label Grid.Row="3" Style="{StaticResource MzStrong}" Text="4." />
+                        <Label Grid.Row="3" Grid.Column="1" Style="{StaticResource MzBody}" Text="Ao terminar, feche a conta da mesa." />
+                        <Label Grid.Row="4" Style="{StaticResource MzStrong}" Text="5." />
+                        <Label Grid.Row="4" Grid.Column="1" Style="{StaticResource MzBody}" Text="A equipe entra pela Área da equipe: a cozinha vê os pedidos e a gerência administra o cardápio e os usuários." />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- ===== Aba 3: tecnologias e arquitetura ===== -->
+    <ContentPage Title="Tecnologias" BackgroundColor="{DynamicResource MzBackground}">
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="24"
+                MaximumWidthRequest="760"
+                Spacing="12">
+                <Label Style="{StaticResource MzTitle}" Text="Como foi construído" />
+
+                <Border Padding="18" Style="{StaticResource MzCard}">
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="16"
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                        RowSpacing="10">
+                        <Label Style="{StaticResource MzStrong}" Text="App" />
+                        <Label Grid.Column="1" Style="{StaticResource MzBody}" Text=".NET MAUI com arquitetura MVVM (CommunityToolkit.Mvvm)" />
+                        <Label Grid.Row="1" Style="{StaticResource MzStrong}" Text="API" />
+                        <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource MzBody}" Text="ASP.NET Core Web API com autenticação JWT" />
+                        <Label Grid.Row="2" Style="{StaticResource MzStrong}" Text="Banco" />
+                        <Label Grid.Row="2" Grid.Column="1" Style="{StaticResource MzBody}" Text="PostgreSQL acessado pelo Entity Framework Core" />
+                        <Label Grid.Row="3" Style="{StaticResource MzStrong}" Text="Tempo real" />
+                        <Label Grid.Row="3" Grid.Column="1" Style="{StaticResource MzBody}" Text="SignalR (novos pedidos e mudanças de status)" />
+                        <Label Grid.Row="4" Style="{StaticResource MzStrong}" Text="Navegação" />
+                        <Label Grid.Row="4" Grid.Column="1" Style="{StaticResource MzBody}" Text="FlyoutPage, NavigationPage, TabbedPage, páginas modais e Shell" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage>
+</TabbedPage>
