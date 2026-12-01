@@ -3,7 +3,8 @@
 **Trabalho Final: Desenvolvimento Mobile**
 URI Erechim, turma 2024T2. Professor: Daniel Menin Tortelli.
 Integrantes: Rafael Kammler
-Repositório do trabalho: https://github.com/RafaelKammler/TrabalhoFinalDesenvolvimentoMobile-RafaelKammler
+Repositório do trabalho: https://github.com/RafaKammler/TrabalhoFinalDesenvolvimentoMobile
+Vídeo de demonstração: https://drive.google.com/drive/folders/18VEyvpieFUel-p616b9d8RJMqTZYXClO?usp=sharing
 Projeto original (Projeto Integrador): https://github.com/HenriqueVieira03/Menuz
 
 ---

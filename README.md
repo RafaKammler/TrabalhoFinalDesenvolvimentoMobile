@@ -16,8 +16,8 @@ Aplicativo mobile em **.NET MAUI** para restaurantes. O cliente faz o pedido pel
 | Documento com as funcionalidades e prints de todas as telas | [docs/Documentacao.pdf](docs/Documentacao.pdf) (versão para leitura no GitHub: [docs/Documentacao.md](docs/Documentacao.md)) |
 | Diagrama Entidade-Relacionamento | [docs/diagrama-er.png](docs/diagrama-er.png) (vetorial: [docs/diagrama-er.svg](docs/diagrama-er.svg)) |
 | Prints das telas | [docs/prints/](docs/prints/) |
-| Vídeo de demonstração narrado | **_(adicionar o link do vídeo aqui)_** |
-| TDE1, TDE2 e TDE3 | Repositórios separados: [TDE1](https://github.com/RafaelKammler/TDE1), [TDE2](https://github.com/RafaelKammler/TDE2) e [TDE3](https://github.com/RafaelKammler/TDE3) |
+| Vídeo de demonstração narrado | [Pasta do vídeo no Google Drive](https://drive.google.com/drive/folders/18VEyvpieFUel-p616b9d8RJMqTZYXClO?usp=sharing) |
+| TDE1, TDE2 e TDE3 | Repositórios separados: [TDE1](https://github.com/RafaKammler/TDE1), [TDE2](https://github.com/RafaKammler/TDE2) e [TDE3](https://github.com/RafaKammler/TDE3) |
 
 **Integrantes do grupo:** Rafael Kammler
 
